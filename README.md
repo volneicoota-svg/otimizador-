@@ -1,54 +1,53 @@
 # EXTREME PERFORMANCE
 
-Aplicativo desktop para Windows 10/11 x64, desenvolvido em C# / WPF (.NET 10). Interface escura grafite com acentos laranja, monitoramento em tempo real e ferramentas de diagnóstico/manutenção.
+Aplicativo desktop Windows x64 em C# / WPF (.NET 10), com dashboard grafite/preto e acentos laranja, navegação por módulos, telemetria, diagnósticos e manutenção controlada.
 
-## Compilação pelo GitHub Actions
+## Compilar e baixar o EXE pelo GitHub
 
 1. Abra a aba **Actions** deste repositório.
 2. Selecione **Build Windows EXE**.
-3. Clique em **Run workflow** (ou aguarde a execução automática após um push).
-4. Quando a execução terminar, abra o resultado e baixe o artefato **ExtremePerformance-win-x64**.
-5. O ZIP do artefato contém `ExtremePerformance.exe`, publicado como single-file e self-contained.
+3. Use **Run workflow** para iniciar manualmente ou aguarde a execução após uma alteração na branch `main`.
+4. Quando terminar com sucesso, abra a execução e baixe o artefato **ExtremePerformance-win-x64**.
+5. O ZIP do artefato contém `ExtremePerformance.exe`, publicado como single-file e self-contained para Windows x64.
 
-A compilação usa um runner Windows e .NET 10 SDK. O aplicativo deve ser executado em Windows x64.
+A compilação é feita em um runner Windows do GitHub Actions com .NET 10 SDK. Só considere o executável validado quando o workflow terminar com conclusão `success` e o artefato puder ser baixado.
 
-## Compilação local
+## Interface principal 1.2.0
 
-Extraia os arquivos do projeto para uma pasta. Execute `COMEÇAR_AQUI.bat`. É necessário ter o .NET 10 SDK x64 instalado e acesso à internet para restaurar o pacote LibreHardwareMonitor.
+O dashboard foi redesenhado para seguir a referência visual aprovada: cabeçalho com marca e monitoramento, menu lateral com ícones, cinco cartões superiores (CPU, GPU, RAM, disco e internet), gráficos sparkline, indicadores circulares, painel de temperatura, tráfego de rede, espaço em disco, módulos rápidos, benchmark, perfis e informações do sistema.
 
-## Funcionalidades implementadas no código desta versão
+Os valores visíveis vêm do Windows ou de sensores/driver compatíveis. Quando um sensor não fornece leitura, a interface mostra `N/D`; não inventa temperatura, clock, FPS, ping nem percentual de GPU.
 
-- Interface WPF com tema escuro/laranja e navegação por módulos.
-- Leituras de CPU e RAM por APIs do Windows.
-- Tráfego agregado de rede, endereço IPv4, gateway e espaço livre da unidade de sistema.
-- Consulta de GPU/driver via WMI/CIM e sensores compatíveis via LibreHardwareMonitor.
-- Diagnósticos SFC (/verifyonly), DISM (/ScanHealth) e CHKDSK (/scan).
-- Diagnósticos de ping, perda de pacotes, RTT, jitter aproximado, adaptadores, DNS e rota.
-- Limpeza do cache DNS e limpeza moderada da pasta TEMP do usuário.
-- Gerenciamento de entradas de inicialização nas chaves Run com backup/restauração.
-- Perfis de energia Alto desempenho/Equilibrado com restauração do plano original salvo.
-- Criação de ponto de restauração do Windows quando suportada e habilitada.
-- Ajuste temporário de prioridade de processo para Alta, com restauração ao fechar.
+## Funcionalidades presentes no código
+
+- Monitoramento de CPU/RAM, tráfego de rede agregado, IPv4, gateway e espaço livre por unidade.
+- Identificação de CPU, GPU e driver via Windows WMI/CIM.
+- Sensores compatíveis de CPU/GPU via LibreHardwareMonitor.
+- Diagnósticos SFC (`/verifyonly`), DISM (`/ScanHealth`) e CHKDSK (`/scan`).
+- Diagnóstico de rede: ping, perda, RTT, DNS, adaptadores, rota e parâmetros TCP.
+- Limpeza de cache DNS e temporários de usuário, mediante confirmação.
+- Plano de energia Alto desempenho/Equilibrado com salvamento e restauração do plano original.
+- Gerenciamento de entradas Run de inicialização com backup e restauração individual.
+- Ajuste temporário de prioridade High, nunca Realtime, com restauração ao fechar.
 - Ferramentas de diagnóstico FiveM.
-- Benchmark sintético multi-thread de CPU e teste temporário de leitura/gravação de disco.
-- Logs e estado/backups em %ProgramData%\ExtremePerformance.
+- Benchmark sintético multi-thread de CPU e teste temporário de disco.
+- Logs locais, backups e ponto de restauração quando suportado pelo Windows.
 
 ## Limites conhecidos
 
-Este projeto não promete FPS, ping ou velocidade de internet específicos. Sensores de temperatura, clocks e uso de GPU variam por hardware/driver e podem não estar disponíveis. Overclock/undervolt, alterações de BIOS, ajustes avançados de interrupções/DPC/ISR e tweaks arbitrários de TCP não são aplicados automaticamente.
-
-O aplicativo não desativa Defender, firewall, Windows Update, UAC nem serviços essenciais. Diagnósticos SFC/DISM são executados em modo de verificação, sem reparo automático. Ações que alteram plano de energia ou inicialização registram cópias para restauração.
-
-**Estado honesto:** o repositório contém a implementação funcional disponível nesta versão e a automação de compilação. A compilação Windows ainda precisa concluir com sucesso no GitHub Actions antes de o EXE ser considerado validado. Recursos não implementados estão listados em `FEATURES_AND_SCOPE.txt`.
+- O índice do dashboard é uma heurística local baseada em carga de CPU, RAM, espaço livre e temperaturas disponíveis; não é benchmark nem certificação de saúde.
+- O botão **OTIMIZAR TUDO** pede confirmação e executa apenas o conjunto descrito na tela: tenta ponto de restauração, salva e ativa Alto desempenho, e limpa a pasta TEMP do usuário. O plano de Alto desempenho pode elevar consumo e temperatura.
+- Sensores de temperatura, clock e carga de GPU dependem do hardware, dos drivers e permissões. A ausência de leitura aparece como `N/D`.
+- Overclock/undervolt, alterações de BIOS/UEFI, tuning avançado de TCP/MTU/RSS, DPC/ISR, ETW e configurações proprietárias do driver NVIDIA/AMD não são aplicados automaticamente.
+- O programa não garante aumento de FPS, ping ou velocidade contratada da internet; ele mede e ajuda a localizar gargalos.
+- A criação de ponto de restauração depende de a Proteção do Sistema estar habilitada e das políticas do Windows.
+- Windows 11 é o alvo recomendado. Em Windows 10, a compatibilidade do .NET 10 depende da edição/versão do sistema.
 
 ## Segurança
 
-- Nenhum serviço essencial é desativado automaticamente.
-- O aplicativo não desativa Defender, firewall, Windows Update ou UAC.
-- A limpeza atua apenas na pasta TEMP do usuário atual; arquivos em uso são ignorados.
-- O backup de inicialização e plano de energia é gravado antes de alterar essas configurações.
-- Diagnósticos de integridade são somente leitura.
+- Não desativa Defender, firewall, Windows Update, UAC ou serviços essenciais.
+- Não encerra processos automaticamente.
+- As mudanças de plano de energia e inicialização têm backup/restauração.
+- Diagnósticos de integridade são somente verificação; não reparam automaticamente.
 
-## Versão
-
-Projeto 1.1.0. O runner Windows do GitHub Actions é a validação de compilação reproduzível.
+Dados locais: `%ProgramData%\\ExtremePerformance\\`.
