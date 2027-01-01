@@ -242,7 +242,7 @@ $dashboard=@'
         page.RowDefinitions.Add(new RowDefinition{Height=new GridLength(0.94,GridUnitType.Star)});
         page.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1.7,GridUnitType.Star)});
         page.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1.12,GridUnitType.Star)});
-        page.RowSpacing=9;
+
 
         var top=new Grid{Margin=new Thickness(1)};
         top.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(3.35,GridUnitType.Star)});
@@ -563,7 +563,7 @@ $about=@'
     }
 
 '@
-ReplaceMethod $main '    private void ShowSystemDiagnostics()' '    private void ShowSystemDiagnostics()' $about
+ReplaceOnce $main '    private void ShowSystemDiagnostics()' ($about+'    private void ShowSystemDiagnostics()')
 
 # Extend the power service with guarded, backed-up modes (Gamer / Balanced / Power Saver).
 $svc=Join-Path $root 'Services/OptimizationService.cs'
