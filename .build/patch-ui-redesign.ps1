@@ -212,13 +212,13 @@ ReplaceOnce $main 'Foreground = MainText, FontSize = 9, FontWeight = FontWeights
 
 # Add GPU usage bar; update metric bars from actual telemetry.
 ReplaceOnce $main 'private ProgressBar? _cpuBar, _ramBar;' 'private ProgressBar? _cpuBar, _gpuBar, _ramBar;'
-ReplaceOnce $main 'if (_cpuValue != null) _cpuValue.Text = $"{snapshot.CpuPercent:0}%";' 'if (_cpuValue != null) _cpuValue.Text = $"{snapshot.CpuPercent:0}%";' + $nl + '            if (_cpuBar != null) _cpuBar.Value = Math.Clamp(snapshot.CpuPercent, 0, 100);'
-ReplaceOnce $main 'if (_ramValue != null) _ramValue.Text = $"{snapshot.MemoryPercent:0}%";' 'if (_ramValue != null) _ramValue.Text = $"{snapshot.MemoryPercent:0}%";' + $nl + '            if (_ramBar != null) _ramBar.Value = Math.Clamp(snapshot.MemoryPercent, 0, 100);'
+ReplaceOnce $main 'if (_cpuValue != null) _cpuValue.Text = $"{snapshot.CpuPercent:0}%";' ('if (_cpuValue != null) _cpuValue.Text = $"{snapshot.CpuPercent:0}%";' + $nl + '            if (_cpuBar != null) _cpuBar.Value = Math.Clamp(snapshot.CpuPercent, 0, 100);')
+ReplaceOnce $main 'if (_ramValue != null) _ramValue.Text = $"{snapshot.MemoryPercent:0}%";' ('if (_ramValue != null) _ramValue.Text = $"{snapshot.MemoryPercent:0}%";' + $nl + '            if (_ramBar != null) _ramBar.Value = Math.Clamp(snapshot.MemoryPercent, 0, 100);')
 ReplaceOnce $main 'if (_diskValue != null) _diskValue.Text = $"{usedDiskPercent:0}%";' 'if (_diskValue != null) _diskValue.Text = $"{usedDiskPercent:0}%";'
 ReplaceOnce $main 'if (_systemDiskBar != null) _systemDiskBar.Value = usedDiskPercent;' 'if (_systemDiskBar != null) _systemDiskBar.Value = usedDiskPercent;'
 ReplaceOnce $main '            UpdateDashboardHealth();' ''
 ReplaceOnce $main '        RefreshDashboardSystemInfo(); UpdateDashboardHealth();' '        RefreshDashboardSystemInfo();'
-ReplaceOnce $main '        if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPercent.HasValue ? $"{h.GpuLoadPercent.Value:0}%" : "N/D";' '        if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPercent.HasValue ? $"{h.GpuLoadPercent.Value:0}%" : "N/D";' + $nl + '        if (_gpuBar != null) _gpuBar.Value = h.GpuLoadPercent.HasValue ? Math.Clamp(h.GpuLoadPercent.Value, 0, 100) : 0;'
+ReplaceOnce $main '        if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPercent.HasValue ? $"{h.GpuLoadPercent.Value:0}%" : "N/D";' ('        if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPercent.HasValue ? $"{h.GpuLoadPercent.Value:0}%" : "N/D";' + $nl + '        if (_gpuBar != null) _gpuBar.Value = h.GpuLoadPercent.HasValue ? Math.Clamp(h.GpuLoadPercent.Value, 0, 100) : 0;')
 ReplaceOnce $main '        if (h.GpuLoadPercent.HasValue) SetRing(_gpuRingPath, h.GpuLoadPercent.Value, 58, 6);' ''
 ReplaceOnce $main '        RefreshDashboardSystemInfo();' '        RefreshDashboardSystemInfo();'
 
@@ -226,7 +226,7 @@ ReplaceOnce $main '        RefreshDashboardSystemInfo();' '        RefreshDashbo
 ReplaceOnce $main '        SetRing(_performanceRingPath, score, 126, 9);' ''
 # Do not treat zero/invalid sensor temperatures as real component readings.
 $hw=Join-Path $root 'Services/HardwareSensorService.cs'
-ReplaceOnce $hw '.Where(s => s.Value.HasValue && s.SensorType.ToString().Equals(sensorType, StringComparison.OrdinalIgnoreCase))' '.Where(s => s.Value.HasValue && s.SensorType.ToString().Equals(sensorType, StringComparison.OrdinalIgnoreCase))' + $nl + '            .Where(s => !sensorType.Equals("Temperature", StringComparison.OrdinalIgnoreCase) || (s.Value!.Value > 1 && s.Value.Value < 120))'
+ReplaceOnce $hw '            .Where(s => s.Value.HasValue && s.SensorType.ToString().Equals(sensorType, StringComparison.OrdinalIgnoreCase))' ('            .Where(s => s.Value.HasValue && s.SensorType.ToString().Equals(sensorType, StringComparison.OrdinalIgnoreCase))' + $nl + '            .Where(s => !sensorType.Equals("Temperature", StringComparison.OrdinalIgnoreCase) || (s.Value.GetValueOrDefault() > 1f && s.Value.GetValueOrDefault() < 120f))')
 # Keep network/temperature bars visually quiet until a real value exists.
 ReplaceOnce $main 'value = new TextBlock { Text = "N/D", Foreground = Muted, FontSize = 9' 'value = new TextBlock { Text = "N/D", Foreground = Muted, FontSize = 11'
 ReplaceOnce $main 'bar = new ProgressBar { Minimum = 0, Maximum = 100, Height = 7' 'bar = new ProgressBar { Minimum = 0, Maximum = 100, Value = 0, Height = 7'
