@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 $nl=[Environment]::NewLine
 function ReplaceOnce($Path, $Old, $New) {
   $s = [IO.File]::ReadAllText($Path)
-  if (-not $s.Contains($Old)) { throw "Anchor missing: $Path" }
+  if (-not $s.Contains($Old)) { $preview=$Old.Substring(0,[Math]::Min(100,$Old.Length)); throw "Anchor missing: $Path :: $preview" }
   [IO.File]::WriteAllText($Path, $s.Replace($Old,$New), [Text.UTF8Encoding]::new($false))
 }
 $root='src'; $main=Join-Path $root 'MainWindow.xaml.cs'
