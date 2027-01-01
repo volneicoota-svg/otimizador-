@@ -540,7 +540,7 @@ ReplaceMethod $main '    private void ShowDashboard()' '    private Border Metri
 
 # Keep dashboard status honest and update values live; no synthetic global score or fake "optimized" label.
 ReplaceOnce $main '            if (_cpuValue != null) _cpuValue.Text = $"{snapshot.CpuPercent:0}%";' ('            if (_cpuValue != null) _cpuValue.Text = $"{snapshot.CpuPercent:0}%";' + $nl + '            if (_status != null) _status.Text = $"CPU {snapshot.CpuPercent:0}%  •  RAM {snapshot.MemoryPercent:0}%  •  Dados locais atualizados";' + $nl + '            if (_dashboardStatus != null) { bool elevated = snapshot.CpuPercent >= 90 || snapshot.MemoryPercent >= 92; _dashboardStatus.Text = elevated ? "CARGA ELEVADA DETECTADA" : "MONITORAMENTO ATIVO"; _dashboardStatus.Foreground = elevated ? Yellow : Green; }')
-ReplaceOnce $main '            if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPercent.HasValue ? $"{h.GpuLoadPercent.Value:0}%" : "N/D";' ('            if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPercent.HasValue ? $"{h.GpuLoadPercent.Value:0}%" : "N/D";' + $nl + '            if (_gpuChart != null && h.GpuLoadPercent.HasValue) { _gpuHistory.Enqueue(h.GpuLoadPercent.Value); while (_gpuHistory.Count > 56) _gpuHistory.Dequeue(); }')
+ReplaceOnce $main '        if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPercent.HasValue ? $"{h.GpuLoadPercent.Value:0}%" : "N/D";' ('            if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPercent.HasValue ? $"{h.GpuLoadPercent.Value:0}%" : "N/D";' + $nl + '            if (_gpuChart != null && h.GpuLoadPercent.HasValue) { _gpuHistory.Enqueue(h.GpuLoadPercent.Value); while (_gpuHistory.Count > 56) _gpuHistory.Dequeue(); }')
 
 # About route with real version and limitations.
 $about=@'
