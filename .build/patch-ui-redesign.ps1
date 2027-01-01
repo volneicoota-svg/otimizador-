@@ -222,9 +222,6 @@ ReplaceOnce $main '        if (_gpuValue != null) _gpuValue.Text = h.GpuLoadPerc
 ReplaceOnce $main '        if (h.GpuLoadPercent.HasValue) SetRing(_gpuRingPath, h.GpuLoadPercent.Value, 58, 6);' ''
 ReplaceOnce $main '        RefreshDashboardSystemInfo();' '        RefreshDashboardSystemInfo();'
 
-# Correct terminology; the Windows system volume is not necessarily an SSD.
-ReplaceOnce $main 'DashboardMetric("SSD", "▱"' 'DashboardMetric("ARMAZENAMENTO", "▱"'
-ReplaceOnce $main 'Uso da unidade do Windows' 'Uso da unidade do Windows'
 # Remove misleading overall-score updates if a stale call remained.
 ReplaceOnce $main '        SetRing(_performanceRingPath, score, 126, 9);' ''
 # Do not treat zero/invalid sensor temperatures as real component readings.
