@@ -2,6 +2,8 @@ $ErrorActionPreference = 'Stop'
 $nl=[Environment]::NewLine
 function ReplaceOnce($Path, $Old, $New) {
   $s = [IO.File]::ReadAllText($Path)
+  $cr=[char]13; $lf=[char]10; $pair=$cr.ToString()+$lf.ToString()
+  $s=$s.Replace($pair,$lf.ToString()); $Old=$Old.Replace($pair,$lf.ToString()); $New=$New.Replace($pair,$lf.ToString())
   if (-not $s.Contains($Old)) { $preview=$Old.Substring(0,[Math]::Min(100,$Old.Length)); throw "Anchor missing: $Path :: $preview" }
   [IO.File]::WriteAllText($Path, $s.Replace($Old,$New), [Text.UTF8Encoding]::new($false))
 }
