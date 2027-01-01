@@ -63,8 +63,9 @@ jobs:
       - name: Package source for audit
         shell: pwsh
         run: |
-          $paths = @('src/App.xaml','src/App.xaml.cs','src/MainWindow.xaml','src/MainWindow.xaml.cs','src/ExtremePerformance.csproj','src/app.manifest','src/README.md','src/Models','src/Services')
-          Compress-Archive -Path $paths -DestinationPath 'ExtremePerformance-source.zip' -Force
+          $files = @(Get-ChildItem -Path 'src' -Recurse -File | Where-Object { $_.FullName -notmatch '[\\/](bin|obj)[\\/]' })
+          if ($files.Count -eq 0) { throw 'Nenhum arquivo-fonte encontrado para auditoria.' }
+          Compress-Archive -Path $files.FullName -DestinationPath 'ExtremePerformance-source.zip' -Force
 
       - name: Upload source artifact
         uses: actions/upload-artifact@v4
