@@ -162,7 +162,7 @@ $dashboard=@'
         Grid.SetColumn(left,0);info.Children.Add(left);Grid.SetColumn(right,1);info.Children.Add(right);
         Add(hardware,info);stack.Children.Add(hardware);
 
-        var scroll=new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=Disabled,Content=stack,Padding=new Thickness(0,0,5,0)};
+        var scroll=new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=stack,Padding=new Thickness(0,0,5,0)};
         _content.Children.Add(scroll);
         RefreshDashboardSystemInfo();RefreshLiveMetrics();ApplyHardwareTelemetryToDashboard();
     }
