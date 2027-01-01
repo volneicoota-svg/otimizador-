@@ -219,7 +219,7 @@ $sidebar=@'
         var promoBody=new StackPanel{VerticalAlignment=VerticalAlignment.Center,HorizontalAlignment=HorizontalAlignment.Center};
         promoBody.Children.Add(new TextBlock{Text="🎮",FontSize=42,Foreground=Accent,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(0,0,0,5)});
         promoBody.Children.Add(new TextBlock{Text="JOGUE SEM LIMITES",Foreground=MainText,FontSize=13,FontWeight=FontWeights.Black,HorizontalAlignment=HorizontalAlignment.Center});
-        promoBody.Children.Add(new TextBlock{Text="Desempenho máximo\\nem cada partida!",Foreground=BrushFrom("#C5D9EE"),FontSize=11,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,7,0,0)});
+        promoBody.Children.Add(new TextBlock{Text="Desempenho máximo\nem cada partida!",Foreground=BrushFrom("#C5D9EE"),FontSize=11,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,7,0,0)});
         var promo=new Border{Background=new LinearGradientBrush(BrushFrom("#061A3A").Color,BrushFrom("#160C35").Color,35),BorderBrush=new LinearGradientBrush(BrushFrom("#00D8FF").Color,BrushFrom("#8C31FF").Color,0),BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(13),Padding=new Thickness(8),Margin=new Thickness(0,6,0,0),Child=promoBody,Effect=new DropShadowEffect{Color=Color.FromRgb(0,110,255),BlurRadius=16,ShadowDepth=0,Opacity=.2}};
         Grid.SetRow(promo,1);layout.Children.Add(promo);
         outer.Child=layout;return outer;
@@ -486,7 +486,7 @@ $dashboard=@'
     private async Task ApplyPowerModeAsync(RadioButton? selected,string guid,string label)
     {
         if(selected==null)return;
-        var confirm=MessageBox.Show(this,"Aplicar o plano de energia "+label+"?\\n\\nO plano que estava ativo será salvo e poderá ser restaurado na área de ajustes manuais.","Confirmar perfil",MessageBoxButton.YesNo,MessageBoxImage.Question);
+        var confirm=MessageBox.Show(this,"Aplicar o plano de energia "+label+"?\n\nO plano que estava ativo será salvo e poderá ser restaurado na área de ajustes manuais.","Confirmar perfil",MessageBoxButton.YesNo,MessageBoxImage.Question);
         if(confirm!=MessageBoxResult.Yes){await SyncPowerModesAsync();return;}
         try
         {
@@ -504,9 +504,9 @@ $dashboard=@'
         body.Children.Add(CyberLabel("✦  FERRAMENTAS RÁPIDAS",14,MainText,FontWeights.Black));
         body.Children.Add(CyberLabel("Atalhos para tarefas que o programa realmente executa.",9,Muted));
         var tools=new UniformGrid{Columns=4,Margin=new Thickness(0,8,0,0)};
-        tools.Children.Add(QuickTool("🚀","Limpeza\\nRápida",()=>Navigate("Manutenção")));
-        tools.Children.Add(QuickTool("⚙","Ajustes\\nde Jogos",()=>Navigate("Otimização manual")));
-        tools.Children.Add(QuickTool("🛡","Criar Ponto\\nde Restauração",async()=>{
+        tools.Children.Add(QuickTool("🚀","Limpeza\nRápida",()=>Navigate("Manutenção")));
+        tools.Children.Add(QuickTool("⚙","Ajustes\nde Jogos",()=>Navigate("Otimização manual")));
+        tools.Children.Add(QuickToolAsync("🛡","Criar Ponto\nde Restauração",async()=>{
             var yes=MessageBox.Show(this,"Criar um ponto de restauração do Windows antes de futuras alterações?","Ponto de restauração",MessageBoxButton.YesNo,MessageBoxImage.Question);
             if(yes==MessageBoxResult.Yes){var result=await _optimizer.CreateRestorePointAsync();MessageBox.Show(this,result,"EXTREME PERFORMANCE",MessageBoxButton.OK,MessageBoxImage.Information);}
         }));
@@ -525,7 +525,7 @@ $dashboard=@'
         return button;
     }
 
-    private Button QuickTool(string icon,string label,Func<Task> action)
+    private Button QuickToolAsync(string icon,string label,Func<Task> action)
     {
         var content=new StackPanel{HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center};
         content.Children.Add(new TextBlock{Text=icon,FontSize=25,Foreground=Accent,HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(0,0,0,6)});
