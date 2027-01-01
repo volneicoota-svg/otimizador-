@@ -38,6 +38,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path 'src' | Out-Null
           tar -xJf source.tar.xz -C src
           & pwsh -NoProfile -ExecutionPolicy Bypass -File '.build/patch-cyber.ps1'
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File '.build/patch-ui-redesign.ps1'
           if (!(Test-Path 'src/ExtremePerformance.csproj')) {
             throw 'ExtremePerformance.csproj não foi encontrado no pacote-fonte.'
           }
