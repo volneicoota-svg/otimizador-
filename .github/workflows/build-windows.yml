@@ -37,6 +37,7 @@ jobs:
           [IO.File]::WriteAllBytes("$PWD/source.tar.xz", $bytes)
           New-Item -ItemType Directory -Force -Path 'src' | Out-Null
           tar -xJf source.tar.xz -C src
+          & pwsh -NoProfile -ExecutionPolicy Bypass -File '.build/patch-cyber.ps1'
           if (!(Test-Path 'src/ExtremePerformance.csproj')) {
             throw 'ExtremePerformance.csproj não foi encontrado no pacote-fonte.'
           }
@@ -59,7 +60,8 @@ jobs:
       - name: Package source for audit
         shell: pwsh
         run: |
-          Compress-Archive -Path 'src/*' -DestinationPath 'ExtremePerformance-source.zip' -Force
+          $paths = @('src/App.xaml','src/App.xaml.cs','src/MainWindow.xaml','src/MainWindow.xaml.cs','src/ExtremePerformance.csproj','src/app.manifest','src/README.md','src/Models','src/Services')
+          Compress-Archive -Path $paths -DestinationPath 'ExtremePerformance-source.zip' -Force
 
       - name: Upload source artifact
         uses: actions/upload-artifact@v4
